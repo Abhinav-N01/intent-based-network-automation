@@ -1,0 +1,20 @@
+name: intent-based-network
+topology:
+  nodes:
+    router1:
+      kind: linux
+      image: frr-ssh:latest
+      binds:
+        - daemons:/etc/frr/daemons
+      ports:
+        - "2201:22"
+    router2:
+      kind: linux
+      image: frr-ssh:latest
+      binds:
+        - daemons:/etc/frr/daemons
+      ports:
+        - "2202:22"
+
+  links:
+    - endpoints: ["router1:eth1", "router2:eth1"]

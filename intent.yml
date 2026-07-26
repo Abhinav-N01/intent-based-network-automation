@@ -1,0 +1,31 @@
+# intent.yml
+# Desired state of the network
+
+routers:
+  clab-intent-based-network-router1:
+    connection:
+      host: 127.0.0.1
+      port: 2201
+    bgp:
+      asn: 65001
+      router_id: 10.0.0.1
+      neighbors:
+        - ip: 10.0.0.2
+          remote_as: 65002
+    interfaces:
+      eth1:
+        ip: 10.0.0.1/30
+
+  clab-intent-based-network-router2:
+    connection:
+      host: 127.0.0.1
+      port: 2202
+    bgp:
+      asn: 65002
+      router_id: 10.0.0.2
+      neighbors:
+        - ip: 10.0.0.1
+          remote_as: 65001
+    interfaces:
+      eth1:
+        ip: 10.0.0.2/30
